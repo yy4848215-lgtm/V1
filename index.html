@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>DubTake</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07060f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#07060f;--cd:#13111f;--bd:#27233a;--tx:#f5f3fc;--mu:#8e8aa6;--pu:#7c3aed;--pl:#b794ff;--pk:#ec4899;--rd:#ef3b4f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 50% at 50% -8%,#2b1560,var(--bg) 70%) no-repeat var(--bg);color:var(--tx);font:16px/1.35 Roboto,system-ui,sans-serif}
+button,label{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scr{display:none;max-width:520px;margin:0 auto;min-height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 18px calc(130px + env(safe-area-inset-bottom))}
+.scr.on{display:block}.mu{color:var(--mu)}
+.hd{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--pl)}.logo b{color:#fff}
+.pill{background:var(--pu);padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.03em;margin:22px 0 18px}h1 span{color:var(--pl)}
+.hero{position:relative;border-radius:28px;padding:20px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;border:1px solid var(--bd);background:linear-gradient(#0000,#07060fdd 65%),#241447 center/cover}
+.badge{position:absolute;top:18px;left:18px;background:var(--pk);padding:9px 14px;border-radius:99px;font-weight:700;font-size:14px}
+.hero h2{margin:0;font-size:30px;letter-spacing:-.02em;overflow-wrap:anywhere}.hero p{margin:0;color:#c9c5dc;font-size:14px}
+.hb{display:flex;gap:12px;margin-top:6px}
+.cta{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--pu);border-radius:99px;padding:16px;font-weight:700;font-size:18px}
+.rd{width:56px;height:56px;border-radius:50%;background:#2a2733;display:grid;place-items:center}
+.bar{height:6px;border-radius:9px;background:#ffffff22;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--pl);transition:width .2s}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.tiles button{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:16px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.tiles .i{width:28px;height:28px;color:var(--pl)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:24px;padding:18px}
+.card h3{margin:0 0 4px;font-size:20px}.card .bar{margin:12px 0;background:#2a2640}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(484px,calc(100% - 28px));display:flex;justify-content:space-around;align-items:center;background:#16132bd9;backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:30px;padding:10px 6px}
+.nav>button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--mu);width:84px}.nav>button.on{color:var(--pl)}
+.nav .fab{width:68px;height:68px;border-radius:50%;background:var(--pu);color:#fff;margin-top:-34px;border:6px solid var(--bg);display:grid;place-items:center}
+.top{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+.top div{flex:1;min-width:0}.top b{display:block;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top small{color:var(--mu)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.ib.dl{background:#3b1f87;border-radius:20px;width:72px}
+.stage{position:relative;margin:16px 0;border-radius:22px;overflow:hidden;background:#000;border:2px solid #1d1a2c;aspect-ratio:16/9}
+video{width:100%;height:100%;object-fit:contain;display:block}
+#cd{position:absolute;inset:0;display:none;place-items:center;font-size:96px;font-weight:800;background:#0007}
+#sub{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:16px;font-weight:600;text-shadow:0 1px 3px #000;padding:0 12px;pointer-events:none}
+.meta{text-align:center;color:var(--mu);font-size:14px;letter-spacing:.08em;text-transform:uppercase}.meta b{color:var(--pl);font-size:22px;letter-spacing:0;text-transform:none}
+#who{display:block;margin:8px auto;color:var(--pl);font-weight:800;font-size:19px;letter-spacing:.04em;text-transform:uppercase;min-height:26px}
+#tx{text-align:center;font-size:30px;font-weight:700;min-height:44px;outline:0;margin:6px 0;overflow-wrap:anywhere}
+#tx:empty::before{content:attr(data-p);color:#5b5772}
+#tm{text-align:center;color:var(--mu);font-size:15px}
+#wf{width:100%;height:150px;border-radius:20px;background:#0f0d19;margin-top:16px;touch-action:none;display:block}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(520px,100%);background:#110f1d;border-radius:32px 32px 0 0;border:1px solid var(--bd);border-bottom:0;padding:18px 18px calc(14px + env(safe-area-inset-bottom))}
+.pg{display:flex;align-items:center;gap:12px;color:var(--mu)}
+.dots{flex:1;display:flex;gap:2px}.dots i{flex:1;height:7px;border-radius:4px;background:#2a2640}.dots i.d{background:var(--pu)}.dots i.c{background:var(--pk)}
+.ctl{display:flex;justify-content:space-between;align-items:flex-start;margin-top:14px}
+.nb{display:flex;flex-direction:column;align-items:center;gap:6px;width:68px;color:var(--mu);font-weight:600;font-size:15px}
+.nb .c{width:60px;height:60px;border-radius:50%;background:#1b1829;display:grid;place-items:center;color:#fff}
+.rb{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;width:86px}
+.rb .c{width:84px;height:84px;border-radius:50%;border:4px solid var(--pu);display:grid;place-items:center;margin-top:-6px}
+.rb .c i{width:64px;height:64px;border-radius:50%;background:var(--rd);display:grid;place-items:center}
+.busy .nb{opacity:.35;pointer-events:none}
+#sh{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}#sh.on{display:flex}
+#sheet{width:min(520px,100%);max-height:82dvh;overflow:auto;background:#15121f;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--bd)}
+#sheet h3{margin:0 0 10px;font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.f{display:flex;gap:10px;align-items:center;color:var(--mu);margin:14px 0}.f input[type=range]{flex:1}
+.btn{background:#221e34;border:1px solid var(--bd);border-radius:14px;padding:12px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}.btn.p{background:var(--pu);border-color:var(--pu)}.btn:disabled{opacity:.4}
+input[type=range]{accent-color:var(--pu)}input[type=checkbox]{accent-color:var(--pu);width:20px;height:20px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--bd)}
+.li textarea{width:100%;margin-top:6px;background:#0f0d19;color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:8px;font:inherit}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);width:min(480px,calc(100% - 28px));background:#241d3d;border:1px solid var(--pu);border-radius:16px;padding:12px 16px;font-size:14px;z-index:20;display:none}
+</style></head>
+<body>
+<section id="home" class="scr on">
+ <div class="hd"><span class="logo">Dub<b>Take</b></span><button id="inst" class="pill" hidden>Pasang aplikasi</button></div>
+ <h1>Pilih video,<br><span>rekam suaramu.</span></h1>
+ <div class="hero" id="hero">
+  <span class="badge">Video kamu</span>
+  <h2 id="hT">Belum ada video</h2><p id="hS"></p>
+  <div class="bar" id="bar" hidden><i id="bi"></i></div>
+  <div class="hb"><label class="cta" id="cta" for="f"><span data-i="mic"></span><span id="hB">Pilih video</span></label><button class="rd" id="hp" aria-label="Putar hasil utuh" data-i="pl"></button></div>
+ </div>
+ <div class="tiles">
+  <button data-s="list" data-i="list">Dialog</button><button id="tSrt" data-i="srt">Teks SRT</button><button data-s="exp" data-i="dl">Video</button><button data-s="set" data-i="tune">Atur</button>
+ </div>
+ <div class="card"><h3>Progres dubbing</h3><span class="mu" id="pt">0 dari 0 dialog</span><div class="bar"><i id="pl2"></i></div><label class="btn" for="f">Ganti video</label></div>
+</section>
+
+<section id="studio" class="scr">
+ <div class="top"><button class="ib" id="bk" data-i="back" aria-label="Kembali"></button><div><b id="tt">DubTake</b><small id="ts"></small></div>
+  <button class="ib" data-s="set" data-i="tune" aria-label="Pengaturan"></button><button class="ib dl" data-s="exp" data-i="dl" aria-label="Ekspor"></button><button class="ib" data-s="list" data-i="list" aria-label="Daftar dialog"></button></div>
+ <div class="stage"><video id="v" playsinline></video><div id="cd"></div><div id="sub"></div></div>
+ <div class="meta" id="mt"></div>
+ <button id="who"></button>
+ <div id="tx" contenteditable="true" data-p="Ketuk untuk menulis dialog"></div>
+ <div id="tm"></div>
+ <canvas id="wf"></canvas>
+ <div class="dock">
+  <div class="pg"><span id="pg">0 dari 0</span><div class="dots" id="dots"></div></div>
+  <div class="ctl">
+   <button class="nb" id="bp"><div class="c" data-i="pv"></div>Kembali</button>
+   <button class="nb" id="bo"><div class="c" data-i="hp"></div>Asli</button>
+   <button class="rb" id="rb"><div class="c"><i id="rc"></i></div><span id="rl">Rekam</span></button>
+   <button class="nb" data-s="fx"><div class="c" data-i="fx"></div>Efek</button>
+   <button class="nb" id="bn"><div class="c" data-i="nx"></div>Lewati</button>
+  </div>
+ </div>
+</section>
+
+<nav class="nav" id="nav">
+ <button id="n1" class="on" data-i="home">Beranda</button>
+ <button class="fab" id="n2" aria-label="Dubbing" data-i="mic"></button>
+ <button data-s="list" data-i="list">Dialog</button>
+</nav>
+<div id="sh"><div id="sheet"></div></div>
+<div id="toast"></div>
+<input id="f" type="file" accept="video/*" hidden>
+<input id="fa" type="file" accept="audio/*" hidden>
+<input id="fc" type="file" accept="audio/*" capture hidden>
+
+<script>
+const $=id=>document.getElementById(id),v=$('v'),wf=$('wf');
+const P={back:'M19 12H5M12 19l-7-7 7-7',dl:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',tune:'M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',mic:'M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',hp:'M3 18v-6a9 9 0 0 1 18 0v6M3 18a2 2 0 0 0 2 2h1v-7H5a2 2 0 0 0-2 2zM21 18a2 2 0 0 1-2 2h-1v-7h1a2 2 0 0 1 2 2z',fx:'M15 4V2M15 16v-2M8 9H6M22 9h-2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5',nx:'M5 4l10 8-10 8zM19 5v14',pv:'M19 20L9 12l10-8zM5 5v14',pl:'M6 4l14 8-14 8z',st:'M6 6h12v12H6z',home:'M3 11l9-8 9 8M5 10v10h14V10',srt:'M4 5h16v14H4zM8 11h3M8 15h8M13 11h3'};
+const ic=n=>'<svg class="i" viewBox="0 0 24 24"><path d="'+P[n]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',ic(e.dataset.i)));
+const fmt=s=>{s=Math.max(0,s||0);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+const toast=(t,keep)=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',keep?9000:3500)};
+let ctx,dest,og,takes=[],dl=[],pitch=null,rms=null,gm=1,diffs=[],thumbs=[],step=.5,cur=0,R=null,mic=null,raf=0,solo=false,playTo=0,recEnd=0,an=null,live=[],lastLive=0,micOK=false,auto=true,ovv=15,bgv=100,vk=100,fg=null,bgG=null,mv=null,busy=false,nid=1,fname='video',sens=24;
+const hz2m=h=>69+12*Math.log2(h/440),NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const nname=h=>{const m=Math.round(hz2m(h));return NN[(m%12+12)%12]+(Math.floor(m/12)-1)};
+const sleep=()=>new Promise(r=>setTimeout(r));
+
+function go(n){$('home').classList.toggle('on',n==='home');$('studio').classList.toggle('on',n==='studio');$('nav').style.display=n==='home'?'flex':'none';if(n==='studio')show(cur,false)}
+function initAudio(){
+  if(ctx){ctx.resume();return}
+  ctx=new(window.AudioContext||window.webkitAudioContext)();dest=ctx.createMediaStreamDestination();
+  og=ctx.createGain();og.gain.value=ovv/100;const s=ctx.createMediaElementSource(v);
+  fg=ctx.createGain();s.connect(og);og.connect(fg);fg.connect(ctx.destination);fg.connect(dest);
+  // Jalur LATAR: buang suara karakter (tengah/frekuensi bicara), simpan musik & efek
+  bgG=ctx.createGain();bgG.gain.value=0;bgG.connect(ctx.destination);bgG.connect(dest);
+  const sp=ctx.createChannelSplitter(2),mg=ctx.createChannelMerger(2),nR=ctx.createGain(),sd=ctx.createGain(),md=ctx.createGain();
+  nR.gain.value=-1;sd.gain.value=.7;md.gain.value=.5;
+  s.connect(sp);sp.connect(sd,0);sp.connect(nR,1);nR.connect(sd);sp.connect(md,0);sp.connect(md,1);
+  const bq=(t,f)=>{const n=ctx.createBiquadFilter();n.type=t;n.frequency.value=f;return n};
+  const lnk=(src,arr,dst)=>{let p=src;arr.forEach(n=>{p.connect(n);p=n});p.connect(dst)};
+  const both=n=>{n.connect(mg,0,0);n.connect(mg,0,1)};
+  both(sd);
+  const lo=ctx.createGain(),hi=ctx.createGain();both(lo);both(hi);
+  lnk(md,[bq('lowpass',100),bq('lowpass',100)],lo);
+  lnk(md,[bq('highpass',4500),bq('highpass',4500)],hi);
+  mv=ctx.createGain();mv.gain.value=1-vk/100;both(mv);
+  lnk(md,[bq('highpass',100),bq('highpass',100),bq('lowpass',4500),bq('lowpass',4500)],mv);
+  mg.connect(bgG);ctx.resume();
+}
+
+// ===== Izin mikrofon =====
+if(navigator.permissions)navigator.permissions.query({name:'microphone'}).then(p=>{const f=()=>{micOK=p.state==='granted';paintRec()};f();p.onchange=f}).catch(()=>{});
+async function askMic(){
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Mikrofon hanya jalan di alamat https:// (atau localhost). Buka DubTake dari link hosting, bukan dari file. Sementara, pakai "Rekam lewat perekam bawaan" di menu Efek.',1);return null}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});micOK=true;paintRec();return s}
+  catch(e){micOK=false;paintRec();const fr=window.self!==window.top;
+    toast(({NotAllowedError:fr?'Mikrofon diblokir karena halaman tampil di dalam frame. Buka langsung di Chrome.':'Izin mikrofon ditolak. Buka pengaturan situs/aplikasi → Izin → Mikrofon → Izinkan, lalu ketuk Rekam lagi. Atau pakai "Rekam lewat perekam bawaan" di Efek.',NotFoundError:'Mikrofon tidak ditemukan. Sambungkan mikrofon atau headset.',NotReadableError:'Mikrofon sedang dipakai aplikasi lain. Tutup aplikasi itu dulu.'})[e.name]||'Mikrofon gagal: '+e.name,1);return null}
+}
+function paintRec(){$('rc').innerHTML=ic(R?'st':micOK?'mic':'lock');$('rl').textContent=R?'Berhenti':micOK?'Rekam':'Izinkan'}
+
+// ===== Muat video & analisis =====
+$('f').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;e.target.value='';
+  stopPlay();takes.forEach(k=>{k.audio.pause();URL.revokeObjectURL(k.url)});takes=[];dl=[];pitch=rms=null;diffs=[];thumbs=[];cur=0;
+  fname=f.name.replace(/\.[^.]+$/,'');v.src=URL.createObjectURL(f);$('hS').textContent='Membuka video…';
+  try{await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=no})}catch(_){toast('Video tidak bisa dibuka. Coba format MP4.',1);paintHome();return}
+  v.onerror=null;await analyze();go('studio');
+};
+const pr=(p,t)=>{$('hS').textContent=t;$('bar').hidden=p<0;$('bi').style.width=p+'%'};
+async function analyze(){
+  busy=true;initAudio();
+  try{await detectScenes()}catch(e){busy=false;pr(-1,'');toast('Deteksi scene gagal: '+e.message,1);return}
+  try{await analyzeTone()}catch(e){pitch=rms=null;toast('Nada tidak bisa dianalisis, scene tetap dipotong.')}
+  busy=false;build();pr(-1,'');
+}
+async function detectScenes(){
+  const h=document.createElement('video');h.muted=true;h.preload='auto';h.src=v.src;
+  await new Promise(r=>h.onloadeddata=r);
+  const D=v.duration;step=Math.max(.5,D/800);
+  const c=document.createElement('canvas');c.width=32;c.height=18;const x=c.getContext('2d',{willReadFrequently:true});
+  const tc=document.createElement('canvas');tc.width=256;tc.height=144;const tx=tc.getContext('2d');
+  diffs=[];thumbs=[];let prev=null;
+  for(let t=0,i=0;t<D;t+=step,i++){
+    await new Promise(r=>{h.onseeked=r;h.currentTime=t+.01});
+    x.drawImage(h,0,0,32,18);tx.drawImage(h,0,0,256,144);thumbs.push(tc.toDataURL('image/jpeg',.6));
+    const d=x.getImageData(0,0,32,18).data,L=new Float32Array(576);let s=0;
+    for(let k=0;k<576;k++){L[k]=d[k*4]*.3+d[k*4+1]*.59+d[k*4+2]*.11;if(prev)s+=Math.abs(L[k]-prev[k])}
+    diffs.push(prev?s/576:0);prev=L;
+    if(i%8==0)pr(Math.round(t/D*60),'Memotong per scene… '+Math.round(t/D*100)+'%');
+  }
+  h.removeAttribute('src');
+  $('hero').style.backgroundImage='linear-gradient(#0000,#07060fdd 65%),url('+thumbs[Math.floor(thumbs.length/3)]+')';
+}
+function detect(x,sr){
+  const lo=Math.floor(sr/400),hi=Math.floor(sr/70),W=x.length-hi;
+  if(W<64)return 0;
+  let e=0;for(let i=0;i<W;i++)e+=x[i]*x[i];
+  if(e/W<1e-5)return 0;
+  const r=[];let best=0;
+  for(let l=lo;l<=hi;l++){let s=0,e2=0;for(let i=0;i<W;i++){s+=x[i]*x[i+l];e2+=x[i+l]*x[i+l]}const c=s/Math.sqrt(e*e2+1e-9);r[l]=c;if(c>best)best=c}
+  if(best<.55)return 0;
+  for(let l=lo+1;l<hi;l++)if(r[l]>=.9*best&&r[l]>=r[l-1]&&r[l]>=r[l+1])return sr/l;
+  return 0;
+}
+async function analyzeTone(){
+  const ab=await(await fetch(v.src)).arrayBuffer(),buf=await ctx.decodeAudioData(ab);
+  const ch=buf.getChannelData(0),dec=Math.max(1,Math.round(buf.sampleRate/11025)),sr=buf.sampleRate/dec;
+  const hop=Math.round(sr*.05),W=512+Math.floor(sr/70),n=Math.max(0,Math.floor((ch.length/dec-W)/hop));
+  pitch=new Float32Array(n);const rm=new Float32Array(n),fr=new Float32Array(W);
+  for(let f=0;f<n;f++){
+    const o=f*hop*dec;let e=0;
+    for(let i=0;i<W;i++){let s=0;for(let j=0;j<dec;j++)s+=ch[o+i*dec+j]||0;fr[i]=s/dec;e+=fr[i]*fr[i]}
+    rm[f]=Math.sqrt(e/W);pitch[f]=detect(fr,sr);
+    if(f%150==0){pr(60+Math.round(f/n*40),'Membaca nada & suara… '+Math.round(f/n*100)+'%');await sleep()}
+  }
+  rms=rm;gm=rm.reduce((p,c)=>p+c,0)/Math.max(1,n)||1;
+}
+function split(s,e,o){
+  if(e-s<=11){o.push([s,e]);return}
+  let m=(s+e)/2;
+  if(rms){let b=1e9;for(let t=s+(e-s)*.35;t<s+(e-s)*.65;t+=.05){const r=rms[Math.floor(t/.05)];if(r<b){b=r;m=t}}}
+  split(s,m,o);split(m,e,o);
+}
+function build(){
+  const cuts=[0];diffs.forEach((d,i)=>{if(i&&d>sens&&i*step-cuts[cuts.length-1]>=2)cuts.push(i*step)});
+  const seg=[],D=v.duration;cuts.forEach((s,i)=>split(s,i+1<cuts.length?cuts[i+1]:D,seg));
+  dl=seg.map(([s,e])=>({s,e,text:'',who:'KARAKTER 1',named:false}));dl.forEach(stats);cur=0;paintHome();
+}
+function stats(d){
+  if(!pitch)return;
+  const a=Math.floor(d.s/.05),b=Math.min(pitch.length,Math.floor(d.e/.05)),hs=[];
+  for(let i=a;i<b;i++)if(pitch[i])hs.push(pitch[i]);
+  hs.sort((x,y)=>x-y);d.med=hs.length>5?hs[hs.length>>1]:0;
+}
+const tone=d=>!pitch?'':!d.med?' • tanpa nada':' • nada '+(d.med<130?'rendah':d.med<200?'sedang':'tinggi')+' '+nname(d.med);
+
+// ===== Tampilan =====
+function paintHome(){
+  const n=dl.length,r=new Set(takes.map(k=>k.dlg)).size;
+  $('hT').textContent=n?fname:'Belum ada video';
+  if(!busy)$('hS').textContent=n?n+' dialog siap · '+r+' sudah direkam':'Video dipotong per scene, lalu kamu merekam dialognya satu per satu.';
+  $('pl2').style.width=(n?r/n*100:0)+'%';$('pt').textContent=r+' dari '+n+' dialog';$('hB').textContent=n?'Lanjut dubbing':'Pilih video';
+}
+function show(i,seek=true){
+  if(!dl.length){$('mt').innerHTML='Belum ada video';$('who').textContent='';$('tx').textContent='';$('tm').textContent='';$('dots').innerHTML='';$('pg').textContent='0 dari 0';$('tt').textContent='DubTake';$('ts').textContent='';paintRec();return}
+  cur=Math.max(0,Math.min(dl.length-1,i));const d=dl[cur];
+  if(seek&&!R&&!busy){stopPlay();v.currentTime=d.s}
+  $('tt').textContent=fname;$('ts').textContent=new Set(dl.map(x=>x.who)).size+' karakter · '+dl.length+' dialog';
+  $('mt').innerHTML='Dialog '+(cur+1)+' dari '+dl.length+' • <b>DubTake</b>';
+  $('who').textContent=d.who;if(document.activeElement!==$('tx'))$('tx').textContent=d.text;
+  $('tm').textContent=fmt(d.s)+' • '+(d.e-d.s).toFixed(1)+'s'+tone(d);$('sub').textContent=d.text;
+  $('pg').textContent=new Set(takes.map(k=>k.dlg)).size+' dari '+dl.length;
+  $('dots').innerHTML=dl.map((x,k)=>'<i class="'+(k===cur?'c':takes.some(t=>t.dlg===k)?'d':'')+'"></i>').join('');
+  paintRec();paintHome();draw();
+}
+function draw(){
+  const d=dl[cur];if(!d||!$('studio').classList.contains('on'))return;
+  const w=wf.clientWidth,h=wf.clientHeight,dp=devicePixelRatio||1;if(!w)return;
+  if(wf.width!==Math.round(w*dp)){wf.width=Math.round(w*dp);wf.height=Math.round(h*dp)}
+  const g=wf.getContext('2d'),dur=d.e-d.s,span=Math.max(dur,1)+2,X=t=>(t+1)/span*w,tk=takes.find(k=>k.dlg===cur),bh=h-26,mid=bh/2;
+  g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);
+  g.strokeStyle='#2a2640';g.lineWidth=1;for(let s=-1;s<=span-1;s++){g.beginPath();g.moveTo(X(s),0);g.lineTo(X(s),bh);g.stroke()}
+  g.beginPath();g.moveTo(0,mid);g.lineTo(w,mid);g.stroke();
+  if(rms){g.fillStyle='#ec4899cc';for(let t=0;t<dur;t+=.05){const y=Math.min(1,(rms[Math.floor((d.s+t)/.05)]||0)/(gm*2.5))*mid+1;g.fillRect(X(t),mid-y,Math.max(1,w/span*.05-1),y*2)}}
+  g.fillStyle='#ec4899';g.fillRect(X(0)-1,0,2,bh);g.beginPath();g.moveTo(X(0)-8,0);g.lineTo(X(0)+8,0);g.lineTo(X(0),12);g.fill();
+  g.fillStyle='#7c3aed';g.fillRect(X(dur)-1,0,2,bh);
+  const p=v.currentTime-d.s;if(p>=-1&&p<=span-1){g.fillStyle='#ffffff66';g.fillRect(X(p)-1,0,2,bh)}
+  if(tk){g.fillStyle='#fff';g.fillRect(X(tk.off)-1,0,2,bh);if(tk.dur){g.globalAlpha=.3;g.fillRect(X(tk.off),bh-5,tk.dur/span*w,5);g.globalAlpha=1}}
+  if(pitch&&d.med){
+    const m0=hz2m(d.med),Y=m=>Math.max(4,Math.min(bh-4,mid-(m-m0)/14*mid*.9));
+    const line=(get,col,sh)=>{g.strokeStyle=col;g.lineWidth=2.5;g.lineJoin='round';g.beginPath();let on=false;
+      for(let n=-20;n<=Math.ceil((span-1)/.05);n++){const t=n*.05,hz=get(t);if(!hz){on=false;continue}const x=X(t),y=Y(hz2m(hz)+sh);if(on)g.lineTo(x,y);else{g.moveTo(x,y);on=true}}g.stroke()};
+    line(t=>t>=0&&t<dur?pitch[Math.floor((d.s+t)/.05)]:0,'#fbbf24',0);
+    if(tk&&tk.pit&&tk.pm)line(t=>{const j=Math.round((t-tk.off)/.05);return j>=0&&j<tk.pit.length?tk.pit[j]:0},'#22d3ee',m0-tk.pm);
+    g.font='600 12px sans-serif';g.textAlign='right';let lx=w-8;
+    if(tk&&tk.pit){g.fillStyle='#22d3ee';g.fillText('━ Nadamu',lx,14);lx-=72}
+    g.fillStyle='#fbbf24';g.fillText('━ Nada asli',lx,14);
+  }
+  g.fillStyle='#8e8aa6';g.font='600 14px sans-serif';g.textAlign='left';g.fillText('-1s',8,h-6);g.textAlign='center';g.fillText('0',X(0),h-6);g.fillText('+'+dur.toFixed(dur<10?1:0)+'s',Math.min(w-22,X(dur)),h-6);
+}
+const drag=e=>{const k=takes.find(t=>t.dlg===cur),d=dl[cur];if(!k||!d)return;const r=wf.getBoundingClientRect();k.off=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*(Math.max(d.e-d.s,1)+2)-1));sync(true);draw()};
+wf.onpointerdown=e=>{wf.setPointerCapture(e.pointerId);drag(e);wf.onpointermove=drag};wf.onpointerup=()=>wf.onpointermove=null;
+$('tx').oninput=()=>{if(dl[cur]){dl[cur].text=$('tx').textContent;$('sub').textContent=dl[cur].text}};
+$('who').onclick=()=>{const d=dl[cur];if(!d)return;const n=prompt('Nama karakter untuk dialog ini',d.who);if(n&&n.trim()){d.who=n.trim().toUpperCase();d.named=true;show(cur,false)}};
+
+// ===== Putar & sinkron =====
+function upd(){if(R&&an&&performance.now()-lastLive>45){lastLive=performance.now();const b=new Float32Array(2048);an.getFloatTimeDomainData(b);live.push({t:v.currentTime,hz:detect(b,ctx.sampleRate)})}draw()}
+function sync(force){
+  const t=v.currentTime;
+  takes.forEach(k=>{const a=k.audio,rel=t-(k.start+k.off);
+    if(solo||v.paused||R||rel<0||rel>=(k.dur||a.duration||0)){if(!a.paused)a.pause();return}
+    if(force||Math.abs(a.currentTime-rel)>.25)a.currentTime=rel;
+    if(a.paused)a.play().catch(()=>{})});
+}
+function gate(){
+  if(!ctx||!fg)return;const t=v.currentTime;
+  const on=!R&&!solo&&takes.some(k=>{const d=dl[k.dlg];if(!d)return false;const o=k.start+k.off;return t>=Math.min(d.s,o)&&t<Math.max(d.e,o+(k.dur||0))});
+  const T=ctx.currentTime;fg.gain.setTargetAtTime(on?0:1,T,.03);bgG.gain.setTargetAtTime(on?bgv/100:0,T,.03);
+}
+function loop(){
+  upd();sync(false);gate();
+  if(R&&recEnd&&v.currentTime>=recEnd)stopRec();
+  if(playTo&&v.currentTime>=playTo){const c=dl[cur];stopPlay();if(c)v.currentTime=c.s}
+  else if(!R&&!busy&&!solo){const i=dl.findIndex(d=>v.currentTime>=d.s&&v.currentTime<d.e);if(i>=0&&i!==cur)show(i,false)}
+  raf=requestAnimationFrame(loop);
+}
+function stopPlay(){playTo=0;solo=false;if(og)og.gain.value=ovv/100;if(!v.paused)v.pause()}
+v.onplay=()=>{cancelAnimationFrame(raf);loop()};
+v.onpause=()=>{cancelAnimationFrame(raf);takes.forEach(k=>k.audio.pause());draw()};
+v.onseeked=()=>sync(true);
+v.onended=()=>{if(R)stopRec();stopPlay()};
+v.onclick=()=>{initAudio();v.paused?v.play():v.pause()};
+function preview(){if(!dl.length)return;closeSh();initAudio();stopPlay();go('studio');v.currentTime=0;v.play()}
+$('hp').onclick=preview;
+$('bo').onclick=()=>{if(!dl.length)return;initAudio();if(solo){stopPlay();return}v.pause();const d=dl[cur];solo=true;og.gain.value=1;v.currentTime=d.s;playTo=d.e;v.play()};
+$('bp').onclick=()=>show(cur-1);$('bn').onclick=()=>show(cur+1);
+
+// ===== Rekam =====
+function setBusy(b){busy=b;document.body.classList.toggle('busy',b)}
+$('rb').onclick=async()=>{
+  if(R){stopRec();return}
+  if(busy)return;
+  if(!dl.length){toast('Pilih video dulu.');return}
+  initAudio();
+  if(!micOK){const s=await askMic();if(s){s.getTracks().forEach(t=>t.stop());toast('Mikrofon diizinkan. Ketuk Rekam untuk mulai.')}return}
+  startRec();
+};
+async function startRec(){
+  const m=await askMic();if(!m)return;mic=m;const i=cur,d=dl[i];
+  solo=false;v.pause();takes.forEach(k=>k.audio.pause());setBusy(true);
+  v.currentTime=d.s;const c=$('cd');c.style.display='grid';
+  for(let n=3;n>0;n--){c.textContent=n;await new Promise(r=>setTimeout(r,1000))}
+  c.style.display='none';
+  const ch=[];R=new MediaRecorder(mic);an=ctx.createAnalyser();an.fftSize=2048;
+  const z=ctx.createGain();z.gain.value=0;const ms=ctx.createMediaStreamSource(mic);ms.connect(an);an.connect(z);z.connect(ctx.destination);live=[];recEnd=d.e;paintRec();
+  R.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  R.onstop=()=>{mic.getTracks().forEach(t=>t.stop());ms.disconnect();const b=new Blob(ch,{type:R.mimeType});R=null;recEnd=0;setBusy(false);v.pause();addTake(b,i);paintRec();toast(report(i));
+    if(auto&&i<dl.length-1)setTimeout(()=>{if(cur===i)show(i+1)},900)};
+  R.start();v.play();
+}
+function stopRec(){if(R&&R.state!=='inactive')R.stop()}
+async function takePitch(blob){
+  const buf=await ctx.decodeAudioData(await blob.arrayBuffer()),ch=buf.getChannelData(0),dec=Math.max(1,Math.round(buf.sampleRate/11025)),sr=buf.sampleRate/dec,hop=Math.round(sr*.05),W=512+Math.floor(sr/70),n=Math.max(0,Math.floor((ch.length/dec-W)/hop)),out=new Float32Array(n),fr=new Float32Array(W);
+  for(let f=0;f<n;f++){const o=f*hop*dec;for(let i=0;i<W;i++){let s=0;for(let j=0;j<dec;j++)s+=ch[o+i*dec+j]||0;fr[i]=s/dec}out[f]=detect(fr,sr);if(f%200===199)await sleep()}
+  return out;
+}
+function addTake(blob,i){
+  takes=takes.filter(k=>{if(k.dlg!==i)return true;k.audio.pause();URL.revokeObjectURL(k.url);return false});
+  const url=URL.createObjectURL(blob),a=new Audio(url),k={id:nid++,dlg:i,start:dl[i].s,off:0,url,audio:a,gain:ctx.createGain(),dur:0};
+  const s=ctx.createMediaElementSource(a);s.connect(k.gain);k.gain.connect(ctx.destination);k.gain.connect(dest);
+  a.onloadedmetadata=()=>{if(!isFinite(a.duration)){a.currentTime=1e9;a.ontimeupdate=()=>{a.ontimeupdate=null;k.dur=a.duration;a.currentTime=0;draw()}}else{k.dur=a.duration;draw()}};
+  takes.push(k);show(cur,false);
+  takePitch(blob).then(p=>{const h=Array.from(p).filter(x=>x).map(hz2m).sort((a,b)=>a-b);if(h.length>5){k.pit=p;k.pm=h[h.length>>1];draw()}}).catch(()=>{});
+}
+$('fa').onchange=$('fc').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f||!dl.length)return;
+  initAudio();addTake(f,cur);closeSh();toast('Audio dipasang di dialog '+(cur+1)+'. Geser garis putih pada gelombang untuk menyelaraskan.');
+};
+function report(i){
+  const d=dl[i];if(!d||!d.med)return 'Take disimpan. Ketuk Asli atau putar hasil untuk mendengar.';
+  const hs=live.filter(p=>p.hz).map(p=>hz2m(p.hz)).sort((x,y)=>x-y);
+  if(hs.length<5)return 'Take disimpan, tapi nadamu tidak terdeteksi. Bicara lebih dekat ke mikrofon.';
+  const off=hs[hs.length>>1]-hz2m(d.med);let ok=0,n=0;
+  live.forEach(p=>{const q=pitch[Math.floor(p.t/.05)];if(p.hz&&q){n++;if(Math.abs(hz2m(p.hz)-off-hz2m(q))<=2)ok++}});
+  return 'Take disimpan. Nadamu rata-rata '+Math.abs(off).toFixed(1)+' semiton '+(off>0?'lebih tinggi':'lebih rendah')+' dari asli · kemiripan intonasi '+(n?Math.round(ok/n*100):0)+'%.';
+}
+
+// ===== Ekspor =====
+function save(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000)}
+const ts=s=>{const ms=Math.round(s*1000),p=(n,l=2)=>String(n).padStart(l,'0');return p(ms/36e5|0)+':'+p(ms/6e4%60|0)+':'+p(ms/1e3%60|0)+','+p(ms%1e3,3)};
+function exSrt(){
+  const L=dl.filter(d=>d.text.trim());
+  if(!L.length){toast('Belum ada teks dialog. Ketuk teks di layar dubbing untuk menulisnya.',1);return}
+  closeSh();save(new Blob([L.map((d,i)=>(i+1)+'\n'+ts(d.s)+' --> '+ts(d.e)+'\n'+(d.named?'['+d.who+'] ':'')+d.text.trim()).join('\n\n')+'\n'],{type:'application/x-subrip'}),fname+'.srt');
+  toast('Teks dialog diekspor: '+fname+'.srt');
+}
+$('tSrt').onclick=exSrt;
+async function exVid(){
+  closeSh();if(!dl.length){toast('Pilih video dulu.');return}
+  if(!v.captureStream&&!v.mozCaptureStream){toast('Browser ini belum mendukung ekspor video. Pakai Chrome.',1);return}
+  go('studio');initAudio();stopPlay();v.currentTime=0;await new Promise(r=>setTimeout(r,300));
+  const vs=(v.captureStream||v.mozCaptureStream).call(v).getVideoTracks(),out=new MediaStream([...vs,...dest.stream.getAudioTracks()]);
+  const mt=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),parts=[],r=new MediaRecorder(out,{mimeType:mt});
+  r.ondataavailable=e=>e.data.size&&parts.push(e.data);setBusy(true);
+  const done=new Promise(x=>r.onstop=x);r.start(500);v.play();toast('Mengekspor satu video utuh… biarkan layar menyala sampai selesai.',1);
+  await new Promise(x=>v.addEventListener('ended',x,{once:true}));r.stop();await done;setBusy(false);
+  save(new Blob(parts,{type:'video/webm'}),fname+'-dubbing.webm');toast('Selesai: '+fname+'-dubbing.webm');
+}
+
+// ===== Sheet =====
+function closeSh(){$('sh').classList.remove('on')}
+$('sh').onclick=e=>{if(e.target===$('sh'))closeSh()};
+function sheet(k){
+  const S=$('sheet'),tk=takes.find(t=>t.dlg===cur);let h='';
+  if(k==='fx')h='<h3>Efek & suara</h3><label class="f">Suara asli (di luar bagian dubbing)<input id="ov" type="range" min="0" max="100" value="'+ovv+'"><span id="ovl">'+ovv+'%</span></label><label class="f">Latar belakang saat dubbing<input id="bg" type="range" min="0" max="150" value="'+bgv+'"><span id="bgl">'+bgv+'%</span></label><label class="f">Hapus suara karakter asli<input id="vk" type="range" min="0" max="100" value="'+vk+'"><span id="vkl">'+vk+'%</span></label><label class="f">Volume take ini<input id="tv" type="range" min="0" max="200" value="'+(tk?Math.round(tk.gain.gain.value*100):100)+'"'+(tk?'':' disabled')+'></label><label class="f"><input id="au" type="checkbox"'+(auto?' checked':'')+'>Lanjut otomatis ke dialog berikutnya</label><div class="row"><label class="btn" for="fc">'+ic('mic')+'Rekam lewat perekam bawaan</label><label class="btn" for="fa">Impor audio</label><button class="btn" id="dt"'+(tk?'':' disabled')+'>Hapus take</button></div><p class="mu">Perekam bawaan berguna bila mikrofon browser tidak bisa diizinkan.</p>';
+  if(k==='list')h='<h3>Dialog</h3><div class="row"><button class="btn p" onclick="preview()">'+ic('pl')+'Putar hasil utuh</button></div>'+(dl.map((x,i)=>'<div class="li"><div style="flex:1"><b>'+(i+1)+'</b> <span class="mu">'+fmt(x.s)+'–'+fmt(x.e)+(takes.some(t=>t.dlg===i)?' · ✓ terekam':'')+'</span><textarea data-n="'+i+'" rows="2" placeholder="Tulis dialog…"></textarea></div><button class="btn" data-g="'+i+'">Buka</button></div>').join('')||'<p class="mu">Belum ada dialog. Pilih video dulu.</p>');
+  if(k==='exp')h='<h3>Ekspor</h3><div class="row"><button class="btn p" onclick="exSrt()">'+ic('srt')+'Teks dialog (.srt)</button><button class="btn p" onclick="exVid()">'+ic('dl')+'Video hasil dubbing (.webm)</button><button class="btn" onclick="preview()">'+ic('pl')+'Putar hasil utuh</button></div><p class="mu">Ekspor video berjalan real-time: durasinya sama dengan videomu.</p>';
+  if(k==='set')h='<h3>Pengaturan</h3><label class="f">Banyak scene<input id="sn" type="range" min="8" max="60" value="'+sens+'"><span id="snl">'+sens+'</span>Sedikit</label><div class="row"><button class="btn p" id="rb2">Potong ulang scene</button><button class="btn" id="mc">'+ic(micOK?'mic':'lock')+(micOK?'Mikrofon diizinkan':'Izinkan mikrofon')+'</button></div><p class="mu">Memotong ulang menghapus teks dan take yang ada.</p>';
+  S.innerHTML=h;$('sh').classList.add('on');
+  const q=id=>S.querySelector('#'+id);
+  if(q('ov'))q('ov').oninput=e=>{ovv=+e.target.value;q('ovl').textContent=ovv+'%';if(og)og.gain.value=ovv/100};
+  if(q('bg'))q('bg').oninput=e=>{bgv=+e.target.value;q('bgl').textContent=bgv+'%'};
+  if(q('vk'))q('vk').oninput=e=>{vk=+e.target.value;q('vkl').textContent=vk+'%';if(mv)mv.gain.value=1-vk/100};
+  if(q('tv'))q('tv').oninput=e=>{if(tk)tk.gain.gain.value=e.target.value/100};
+  if(q('au'))q('au').onchange=e=>auto=e.target.checked;
+  if(q('dt'))q('dt').onclick=()=>{takes=takes.filter(x=>{if(x!==tk)return true;x.audio.pause();URL.revokeObjectURL(x.url);return false});closeSh();show(cur,false)};
+  S.querySelectorAll('textarea').forEach(t=>{t.value=dl[t.dataset.n].text;t.oninput=()=>{dl[t.dataset.n].text=t.value;if(+t.dataset.n===cur)show(cur,false)}});
+  S.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeSh();go('studio');show(+b.dataset.g)});
+  if(q('sn'))q('sn').oninput=e=>{sens=+e.target.value;q('snl').textContent=sens};
+  if(q('rb2'))q('rb2').onclick=()=>{if(!diffs.length){toast('Pilih video dulu.');return}if((takes.length||dl.some(x=>x.text))&&!confirm('Potong ulang? Teks dan take akan dihapus.'))return;takes.forEach(x=>{x.audio.pause();URL.revokeObjectURL(x.url)});takes=[];build();closeSh();show(0)};
+  if(q('mc'))q('mc').onclick=async()=>{const s=await askMic();if(s){s.getTracks().forEach(t=>t.stop());closeSh();toast('Mikrofon diizinkan.')}};
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sheet(b.dataset.s));
+
+// ===== Navigasi & PWA =====
+$('bk').onclick=()=>{stopPlay();go('home')};
+$('n1').onclick=()=>go('home');
+$('n2').onclick=()=>dl.length?go('studio'):$('f').click();
+$('cta').onclick=e=>{if(dl.length){e.preventDefault();go('studio')}};
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('inst').hidden=true};
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+addEventListener('resize',draw);
+paintRec();paintHome();
+</script>
+</body></html>
